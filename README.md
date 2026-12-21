@@ -2,6 +2,8 @@
 
 An independent financial modelling project valuing Revolut Group Holdings Ltd. as at 31 December 2025, using the FY2025 financial statements released in March 2026.
 
+**[Launch the live valuation simulator](https://vikas-revolut-valuation.streamlit.app/)**
+
 **[Download the Excel valuation model](Revolut_DCF_Valuation.xlsx)** · **[Streamlit simulator source](app.py)**
 
 ![Revolut equity valuation dashboard](assets/valuation-dashboard.png)
