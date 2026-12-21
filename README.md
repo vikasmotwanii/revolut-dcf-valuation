@@ -2,7 +2,7 @@
 
 An independent financial modelling project valuing Revolut Group Holdings Ltd. as at 31 December 2025, using the FY2025 financial statements released in March 2026.
 
-**[Download the Excel valuation model](Revolut_DCF_Valuation.xlsx)**
+**[Download the Excel valuation model](Revolut_DCF_Valuation.xlsx)** · **[Streamlit simulator source](app.py)**
 
 ![Revolut equity valuation dashboard](assets/valuation-dashboard.png)
 
@@ -15,6 +15,43 @@ An independent financial modelling project valuing Revolut Group Holdings Ltd. a
 | Cost of equity | 13.0% |
 | Perpetual growth rate | 3.0% |
 | Exit P/E (illustrative) | 20.0× |
+
+## Interactive Streamlit simulator
+
+The web dashboard reproduces the Excel base case using the workbook's own published actuals and forecast drivers. It includes a two-way DCF sensitivity heatmap, editable operating and equity valuation assumptions, fixed bear/base/bull presets, and a five-year forecast with downloadable CSV. Web controls never overwrite the original workbook.
+
+### Run locally
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+### Deploy
+
+In [Streamlit Community Cloud](https://share.streamlit.io/), create an app from `vikasmotwanii/revolut-dcf-valuation`, branch `main`, entry point `app.py`.
+
+### Illustrative presets
+
+| Assumption | Bear | Base | Bull |
+| --- | ---: | ---: | ---: |
+| Annual fee, interest and other income growth shift | −5 pp | 0 pp | +5 pp |
+| Forecast and terminal pre-tax margin shift | −4 pp | 0 pp | +3 pp |
+| Annual RWA growth shift | 0 pp | 0 pp | +3 pp |
+| Cost of equity | 15% | 13% | 11% |
+| Perpetual growth | 2% | 3% | 3.5% |
+| Incremental CET1 / RWA growth | 45% | 40% | 35% |
+| Exit P/E | 15× | 20× | 25× |
+
+These are independently chosen hypothetical scenarios, not probability-weighted estimates or management guidance.
+
+### Python files
+
+- `valuation.py`: reads the original Excel inputs and reproduces the FCFE forecast, DCF, exit P/E and sensitivity calculations.
+- `app.py`: Streamlit interface and Altair charts.
+- `tests/`: automated reconciliation against the workbook, including all 25 sensitivity cells and the scenario controls.
+
+Run tests with `python -m unittest discover -s tests -v`.
 
 ## Model structure
 
@@ -52,6 +89,7 @@ Download the workbook, open it in desktop Microsoft Excel, review the historical
 - [Revolut: November 2025 financing announcement](https://www.revolut.com/en-FR/news/revolut_completes_fundraising_process_establishing_75_billion_valuation/)
 - [Revolut: November 2026 financing announcement](https://www.revolut.com/en-FR/news/revolut_completes_fundraising_process_establishing_115_billion_valuation/)
 - [Aswath Damodaran: financial service company value drivers](https://pages.stern.nyu.edu/adamodar/New_Home_Page/littlebook/bankvaluedriver.htm)
+- [Revolut wordmark source (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Revolut_logo.svg), used for company identification only. Revolut's mark belongs to Revolut.
 
 ## Author
 
